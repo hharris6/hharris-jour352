@@ -1,24 +1,279 @@
- #content{
-    margin: 0 auto;
-    width: 900px;
-    text-align: left;
+/* ONE rule that sets Montserrat everywhere (overrides Bootstrap's font stack too) */
+*,
+*::before,
+*::after {
+  font-family: "Montserrat", sans-serif;
 }
 
-img{
-    width: 100%;
-    height:auto;
+body {
+  background-color: white;
+  color: black;
+  font-weight: 400;
 }
 
-#headline{
-    text-align: center;
-    font-size: 50px;
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: url("madras-relief-camp.jpg") center / cover no-repeat;
+  display: flex;
+  flex-direction: column;     /* stacks h1, h2, h3 on separate lines */
+  justify-content: flex-end;  /* keeps the text at the bottom */
+  align-items: flex-start;    /* keeps the text at the left */
+  padding: clamp(24px, 6vw, 72px);
+  color: #fff;
 }
 
-#byline{
-    text-align:center;
-    font-size: 25px;
+/* Sheer black topper */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero h1,
+.hero h2,
+.hero h3 {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  line-height: 1.1;
+}
+
+.hero h1 {
+  font-weight: 700;
+  font-size: 50px;
+}
+
+.hero h2 {
+  margin-top: 24px;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.hero h3 {
+  margin-top: 20px;
+  font-weight: 400;
+  font-size: 20px;
+}
+
+#content {
+  margin: 0 auto;
+  width: 900px;
+  max-width: 100%;
+  text-align: left;
+  background-color: white;
+  color: black;
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+.pull-quote {
+  --accent: #c8102e;
+  --text: #1a1a1a;
+  --muted: #666;
+
+  position: relative;
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+  border-left: 5px solid var(--accent);
+  color: var(--text);
+}
+
+/* Large decorative opening quote mark */
+.pull-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.1em;
+  left: 0.35rem;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.pull-quote p {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.pull-quote footer {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Short red rule above the attribution */
+.pull-quote footer::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: 0.75rem;
+  background: var(--accent);
+}
+
+.pull-quote cite {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+#text {
+  font-size: 12px;
+  color: white;
+}
+
+h5 {
+  color: white;
 }
 
 .container-fluid {
   margin: 0;
+}
+
+/* ===== Scrollytelling ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reading progress bar */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #c8102e;
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 2000;
+}
+
+/* Chapter label */
+#chapter-label {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-left: 3px solid #c8102e;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  z-index: 1500;
+}
+#chapter-label.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero */
+.hero {
+  overflow: hidden;
+}
+@media (hover: hover) and (min-width: 992px) {
+  .hero {
+    background-attachment: fixed; /* parallax background on desktop */
+  }
+}
+.hero > h1,
+.hero > h2,
+.hero > h3 {
+  opacity: var(--hero-fade, 1);
+  transform: translateY(var(--hero-lift, 0px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > h1 { animation: heroIn 1s ease backwards; }
+  .hero > h2 { animation: heroIn 1s ease 0.25s backwards; }
+  .hero > h3 { animation: heroIn 1s ease 0.5s backwards; }
+}
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-cue {
+  position: absolute;
+  right: clamp(24px, 6vw, 72px);
+  bottom: clamp(24px, 6vw, 72px);
+  z-index: 1;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: var(--hero-fade, 1);
+  animation: bob 1.8s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* Article typography */
+#content > p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 1.6rem;
+}
+#content > p:first-child {
+  margin-top: 3rem;
+}
+
+/* Scroll reveal (classes added by story.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+blockquote.reveal {
+  transform: translateX(-40px);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Figures with parallax images */
+.story-figure {
+  margin: 2.5rem 0;
+}
+.frame {
+  overflow: hidden;
+  border-radius: 4px;
+}
+.frame img {
+  display: block;
+  will-change: transform;
+}
+.caption {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #666;
+}
+@media (min-width: 1100px) {
+  .story-figure {
+    margin-left: -60px;
+    margin-right: -60px;
+  }
+}
+
+/* Animated number */
+.stat {
+  font-weight: 700;
+  color: #c8102e;
 }
