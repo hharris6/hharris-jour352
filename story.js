@@ -45,10 +45,10 @@
     frames.push({ img, frame });
   });
 
-  /* ---------- 3. Reveal on scroll ---------- */
+  /* ---------- 3. Reveal on scroll NOT EVERY PARAGRAPH---------- */
   const targets = content.querySelectorAll(
-    ':scope > p, :scope > figure, :scope > blockquote, :scope > div[id^="datawrapper"], :scope > iframe'
-  );
+  ':scope > figure, :scope > blockquote, :scope > div[id^="datawrapper"], :scope > iframe'
+);
 
   if (!reduceMotion && 'IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(
