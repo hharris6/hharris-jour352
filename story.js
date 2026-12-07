@@ -1,3 +1,6 @@
+/* ---------- JavaScript scrollytelling completed with the help of Claude ---------- */
+
+
 (() => {
   'use strict';
 

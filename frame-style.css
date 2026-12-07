@@ -1,3 +1,9 @@
+
+
+/* Comments, .hero, scrollytelling completed with the help of Claude */
+
+
+
 /* ONE rule that sets Montserrat everywhere (overrides Bootstrap's font stack too) */
 *,
 *::before,
@@ -83,6 +89,12 @@ img {
   padding: 1.5rem 1.5rem 1.5rem 2.5rem;
   border-left: 5px solid var(--accent);
   color: var(--text);
+}
+
+/* Animated number */
+.stat {
+  font-weight: 700;
+  color: #c8102e;
 }
 
 /* Large decorative opening quote mark */
@@ -228,8 +240,6 @@ html {
   font-size: 1.15rem;
   line-height: 1.8;
   margin-bottom: 1.6rem;
-}
-#content > p:first-child {
   margin-top: 3rem;
 }
 
@@ -265,7 +275,58 @@ blockquote.reveal {
   line-height: 1.5;
   color: #666;
 }
-@media (min-width: 1100px) {
+/* ---- Tablet: 768px to 991px ---- */
+@media (min-width: 768px) {
+  #content {
+    max-width: 720px;
+    padding: 0 24px;
+  }
+
+  .hero h1 { font-size: 2.6rem; }
+  .hero h2 { font-size: 1.35rem; margin-top: 20px; }
+  .hero h3 { font-size: 1.05rem; }
+
+  #content > p { font-size: 1.1rem; }
+
+  .pull-quote { margin: 2rem auto; }
+  .pull-quote p { font-size: 1.45rem; }
+
+  .story-figure { margin: 2.25rem 0; }
+
+  #chapter-label {
+    top: 16px;
+    right: 16px;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+  }
+
+  .scroll-cue { font-size: 0.8rem; }
+}
+
+/* ---- Small desktop: 992px to 1199px ---- */
+@media (min-width: 992px) {
+  #content {
+    max-width: 840px;
+    padding: 0;
+  }
+
+  .hero h1 { font-size: 3rem; }
+  .hero h2 { font-size: 1.6rem; }
+  .hero h3 { font-size: 1.15rem; }
+
+  #content > p { font-size: 1.15rem; }
+  .pull-quote p { font-size: 1.6rem; }
+}
+
+/* ---- Large desktop: 1200px and up ---- */
+@media (min-width: 1200px) {
+  #content { max-width: 900px; }
+
+  .hero h1 { font-size: 50px; }
+  .hero h2 { font-size: 30px; }
+  .hero h3 { font-size: 20px; }
+
+  /* wide images extend slightly past the text column */
   .story-figure {
     margin-left: -60px;
     margin-right: -60px;
