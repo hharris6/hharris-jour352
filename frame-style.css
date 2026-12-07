@@ -193,6 +193,13 @@ html {
   transform: none;
 }
 
+/*paragraph changes so text revealed all at once*/
+#content > p.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 /* Hero */
 .hero {
   overflow: hidden;
